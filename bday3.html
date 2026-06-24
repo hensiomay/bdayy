@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bdayy minull</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden; 
+        }
+
+        /* --- BACKGROUND FOTO BERBEDA --- */
+        .game-bg { 
+            background-image: linear-gradient(rgba(255, 229, 236, 0.6), rgba(255, 229, 236, 0.6)), url('https://i.postimg.cc/sg4kb2PB/61ce72f723451dc474201e87d5c8749f.jpg'); 
+            background-size: cover;
+            background-position: center;
+        } 
+        .snoopy-bg { 
+            background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('https://i.postimg.cc/FF2XL8sz/ffaa84e0f1f79eeb0ce61e238f42f5be.jpg'); 
+            background-size: cover;
+            background-position: center;
+        }
+        .last-bg { 
+            /* Background Slide 12 */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://i.postimg.cc/Rh5nF48H/IMG-20260624-182206.jpg'); 
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* --- PENGATURAN SLIDE --- */
+        .slide {
+            display: none; 
+            width: 100vw;
+            height: 100vh;
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            text-align: center; 
+            animation: fadeIn 0.6s ease-in-out;
+            position: relative;
+        }
+        .slide.aktif { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- KOTAK GAME --- */
+        .phone-box {
+            width: 85vw; 
+            max-width: 350px; 
+            height: auto; 
+            min-height: 480px; 
+            max-height: 80vh;
+            margin-top: 35px; 
+            background-color: rgba(255, 250, 240, 0.95); 
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            border: 6px solid #ffb3c6; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center;
+            padding: 20px 15px;
+            position: relative;
+        }
+        
+        /* --- KOTAK GAME 2 --- */
+         .hp-box { 
+            width: 85vw; 
+            max-width: 350px; 
+            height: auto; 
+            min-height: 300px; 
+            max-height: 80vh;
+            margin-top: 35px; 
+            background-color: rgba(255, 250, 240, 0.95); 
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            border: 6px solid #ffb3c6; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center;
+            padding: 20px 15px;
+            position: relative;
+        }
+
+        /* --- KOTAK PRESENTASI SNOOPY (KHUSUS SLIDE 5) --- */
+        .box-mode {
+            width: 95vw; 
+            max-width: 600px; 
+            aspect-ratio: 16 / 9; 
+            background-color: rgba(255, 250, 240, 0.95); 
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            border: 4px solid #ffb3c6; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 15px;
+        }
+        @media (max-width: 600px) { .box-mode { aspect-ratio: 4 / 3; } }
+
+        /* --- TEKS & TOMBOL UMUM --- */
+        h1, h2 { color: #ff4d6d; margin-bottom: 10px; text-shadow: 1px 1px 2px rgba(255,255,255,0.8); }
+        h1 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+        h2 { font-size: clamp(1.2rem, 3vw, 1.6rem); }
+        p { color: #555; font-size: 0.85rem; margin-bottom: 15px; line-height: 1.5; font-weight: bold; }
+
+        .btn {
+            background-color: #ff4d6d; color: white; border: none;
+            padding: 10px 20px; border-radius: 20px; cursor: pointer;
+            font-size: 0.9rem; font-weight: bold;
+            transition: all 0.2s; margin-top: 15px; z-index: 10;
+        }
+        .btn:hover { background-color: #c9184a; transform: scale(1.05); }
+
+        .snoopy-hiasan {
+            position: absolute; bottom: 25px; right: 20px;
+            height: clamp(100px, 40vw, 115px); opacity: 0.8;
+        }
+
+        /* ==================== CSS MINI GAMES ==================== */
+        
+        .pin-display { font-size: 1.8rem; color: #d81159; letter-spacing: 10px; margin: 10px 0; height: 35px;}
+        .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 80%; margin-top: 10px; }
+        .pin-btn { background: rgba(255, 179, 198, 0.5); border: 2px solid #ffb3c6; border-radius: 50%; width: 55px; height: 55px; font-size: 1.2rem; color: #ff4d6d; cursor: pointer; margin: auto;}
+        .pin-btn:active { background: #ffb3c6; }
+
+        .memory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 15px; width: 80%;}
+        .memory-card { background: #ffb3c6; border-radius: 8px; height: 55px; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; cursor: pointer; color: transparent; transition: 0.3s; }
+        .memory-card.flipped { background: white; border: 2px solid #ff4d6d; color: initial; }
+
+        .gacha-img { cursor: pointer; margin: 25px 0; transition: 0.2s; }
+        .shake { animation: getar 0.5s infinite; }
+        @keyframes getar { 0% { transform: rotate(0deg); } 25% { transform: rotate(10deg); } 50% { transform: rotate(0deg); } 75% { transform: rotate(-10px); } 100% { transform: rotate(0deg); } }
+        .gacha-result { font-size: 1.1rem; color: #d81159; font-weight: bold; margin-top: 15px; display: none; }
+
+        .maze-board { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; background: rgba(221, 221, 221, 0.8); padding: 5px; border-radius: 8px; margin-bottom: 20px;}
+        .maze-cell { width: 30px; height: 30px; background: white; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+        .maze-wall { background: #ffb3c6; }
+        .maze-controls { display: grid; grid-template-columns: 45px 45px 45px; grid-template-rows: 45px 45px; gap: 5px; justify-content: center;}
+        .maze-btn { background: #ff4d6d; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer;}
+        .maze-btn:active { background: #c9184a; }
+        #btn-up { grid-column: 2; grid-row: 1; }
+        #btn-left { grid-column: 1; grid-row: 2; }
+        #btn-down { grid-column: 2; grid-row: 2; }
+        #btn-right { grid-column: 3; grid-row: 2; }
+
+        /* ==================== CSS PRESENTASI SNOOPY ==================== */
+        
+        .menu-grid { display: flex; justify-content: center; gap: 7px; width: 65%; }
+        .menu-item { background-color: rgba(255,255,255,0.9); border: 3px solid #ffb3c6; border-radius: 10px; padding: 5px; cursor: pointer; transition: all 0.3s ease; width: 22%; aspect-ratio: 1 / 1; display: flex; justify-content: center; align-items: center; }
+        .menu-item:hover { transform: translateY(-8px); border-color: #ff4d6d; }
+        .menu-item img { width: 90%; height: 90%; object-fit: contain; }
+
+        .polaroid-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; width: 100%; margin-top: 10px; }
+        .polaroid { background: white; padding: 5px 5px 20px 5px; box-shadow: 2px 5px 10px rgba(0,0,0,0.15); width: clamp(75px, 18vw, 120px); height: clamp(90px, 22vw, 140px); border: 1px solid #ddd; }
+        .polaroid img { width: 100%; height: 100%; object-fit: cover; }
+        .p1 { transform: rotate(-8deg); } .p2 { transform: rotate(5deg); margin-top: 15px; } .p3 { transform: rotate(-3deg); } .p4 { transform: rotate(8deg); margin-top: -10px; } .p5 { transform: rotate(-5deg); margin-top: 10px; }
+
+        .vinyl-container { display: flex; align-items: center; gap: 15px; justify-content: center;}
+        .vinyl { 
+            width: clamp(80px, 20vw, 120px); 
+            aspect-ratio: 1/1; 
+            border-radius: 50%; 
+            background: #111; 
+            border: 4px solid #333; 
+            animation: putar 4s linear infinite; 
+            background-image: url('https://i.postimg.cc/vZN7yFQg/89086d98d9a76e13dc66090b020d1000.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        @keyframes putar { 100% { transform: rotate(360deg); } }
+
+        .flower-layout { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 10px; }
+        .text-side { display: flex; flex-direction: column; gap: 10px; }
+        .text-box { background: rgba(255, 255, 255, 0.85); color: #d81159; font-size: clamp(0.5rem, 1.5vw, 0.8rem); padding: 5px 10px; border-radius: 10px; border: 1px solid #ffb3c6; white-space: nowrap; font-weight: bold;}
+        .bunga-img { height: clamp(90px, 25vw, 160px); animation: melayang 3s ease-in-out infinite; }
+
+        .kue-layout { text-align: center; color: #ff4d6d; }
+        .kue-img { height: clamp(100px, 30vw, 200px); cursor: pointer; transition: transform 0.3s; margin-top: 20px;}
+        .kue-img:hover { transform: scale(1.1); }
+
+        /* ==================== CSS SLIDE 12 (EFEK NEON TE AMO) ==================== */
+        .overlay-gelap { 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0, 0, 0, 0.85); 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+        }
+
+        .neon-text {
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace; 
+            font-size: clamp(3rem, 10vw, 5rem);
+            font-weight: bold;
+            letter-spacing: 8px;
+            text-shadow: 0 0 5px #ff4d6d, 0 0 10px #ff4d6d, 0 0 20px #ff0055, 0 0 40px #ff0055;
+            animation: neonPulse 1.5s infinite alternate;
+            margin: 0;
+        }
+        
+        @keyframes neonPulse {
+            0% { opacity: 0.8; text-shadow: 0 0 5px #ffffff, 0 0 10px #ffffff; }
+            100% { opacity: 1; text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff, 0 0 40px #ffffff, 0 0 60px #000000; }
+        }
+
+        .glowing-heart {
+            font-size: clamp(5rem, 15vw, 7rem);
+            margin-bottom: 20px;
+            animation: detakJantung 1s infinite alternate;
+        }
+
+        @keyframes detakJantung {
+            0% { transform: scale(1); filter: drop-shadow(0 0 10px #ffffff); }
+            100% { transform: scale(1.15); filter: drop-shadow(0 0 20px #ffffff) drop-shadow(0 0 40px #ffffff); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgmUtama" loop>
+        <source src="https://github.com/powerrangers0971-max/my-bdayy/raw/2d022cd366327da6a025862a0ae0fded67bcd82b/Sal%20Priadi%20-%20Kita%20usahakan%20rumah%20itu%20(Official%20Lyric%20Video).mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="laguRahasia" loop>
+        <source src="https://github.com/powerrangers0971-max/my-bdayy/raw/2d022cd366327da6a025862a0ae0fded67bcd82b/SaveTik.co_7269390836377455877.mp3.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="slide aktif game-bg" id="slide1">
+        <div class="phone-box">
+            <h2>Masukkan PIN</h2>
+            <p>4 digit favorit kamuu</p>
+            <div id="pin-display" class="pin-display">_ _ _ _</div>
+            <div class="pin-pad">
+                <button class="pin-btn" onclick="ketikPin('1')">1</button>
+                <button class="pin-btn" onclick="ketikPin('2')">2</button>
+                <button class="pin-btn" onclick="ketikPin('3')">3</button>
+                <button class="pin-btn" onclick="ketikPin('4')">4</button>
+                <button class="pin-btn" onclick="ketikPin('5')">5</button>
+                <button class="pin-btn" onclick="ketikPin('6')">6</button>
+                <button class="pin-btn" onclick="ketikPin('7')">7</button>
+                <button class="pin-btn" onclick="ketikPin('8')">8</button>
+                <button class="pin-btn" onclick="ketikPin('9')">9</button>
+                <button class="pin-btn" style="border:none; background:none; font-size:0.9rem;" onclick="hapusPin()">del</button>
+                <button class="pin-btn" onclick="ketikPin('0')">0</button>
+            </div>
+            <p id="pin-error" style="color:red; margin-top:15px; display:none;">PIN Salah!</p>
+        </div>
+    </div>
+
+    <div class="slide game-bg" id="slide2">
+        <div class="hp-box">
+            <h2>Memory Match 🧩</h2>
+            <p style="margin-bottom: 5px;">cocokkan 6 pasangan kartu</p>
+            <div class="memory-grid" id="memory-board"></div>
+            <button id="btn-next-memory" class="btn" style="display:none;" onclick="pindahSlide(3)">lanjut ke tantangan selanjutnya</button>
+           
+        </div>
+    </div>
+
+    <div class="slide game-bg" id="slide3">
+        <div class="hp-box">
+            <h2>Gacha Capsule 🎁</h2>
+            <p>putar mesin dan ambil hadiahnya</p>
+            <div id="mesin-gacha" class="gacha-img" onclick="putarGacha()">
+                <img id="gambar-gacha" src="https://i.postimg.cc/3Nr14K46/IMG-20260624-093223.png" style="width: 150px; border-radius: 15px;">
+            </div>
+            <p id="gacha-result" class="gacha-result"> yeayy Kamu dapet kucing pinkkk 🎉 🤍</p>
+            <button id="btn-next-gacha" class="btn" style="display:none;" onclick="pindahSlide(4)">ayoo lanjut</button>
+        </div>
+    </div>
+
+    <div class="slide game-bg" id="slide4">
+        <div class="phone-box">
+            <h2>Labirin Anak Kecil 🗺️</h2>
+            <p>bantu aku nemuin kamuu</p>
+            <div class="maze-board" id="maze-board"></div>
+            <div class="maze-controls">
+                <button class="maze-btn" id="btn-up" onclick="gerakPemain(0, -1)">⬆️</button>
+                <button class="maze-btn" id="btn-left" onclick="gerakPemain(-1, 0)">⬅️</button>
+                <button class="maze-btn" id="btn-down" onclick="gerakPemain(0, 1)">⬇️</button>
+                <button class="maze-btn" id="btn-right" onclick="gerakPemain(1, 0)">➡️</button>
+            </div>
+            <button id="btn-next-maze" class="btn" style="display:none;" onclick="pindahSlide('rotate')">lanjut 💌</button>
+        </div>
+    </div>
+
+    <div class="slide game-bg" id="sliderotate">
+        <div class="hp-box" style="justify-content: center; height: auto; margin-top: -10vh;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 10px;">🔄📱</h2>
+            <h2>sebentar sayangg</h2>
+            <p style="font-size: 0.95rem; width: 90%;"> rotate ur phone (aktifin rotasi otomatisnya yaa)</p>
+            <button class="btn" onclick="pindahSlide(5)">sudaa miring</button>
+        </div>
+    </div>
+
+    <div class="slide snoopy-bg" id="slide5">
+            <h1 style="margin-top: -20vh;">happy birthday lovee 🤍</h1>
+            <img src="https://i.postimg.cc/rwv33t39/New-Project-1-605BE59.png" alt="Snoopy Ultah" style="height: clamp(80px, 20vw, 120px);">
+            <p>akuu punyaa kejutan buat kamuu 🎁</p>
+            <button class="btn" onclick="pindahSlide(6)">bukaa kado</button>
+    </div>
+
+    <div class="slide snoopy-bg" id="slide6">
+        <h2 style="margin-top: -20vh;">inii hadiah buat kamuu 🎁</h2>
+        <p>cek semuanya satu persatu yaa</p>
+        <div class="menu-grid">
+            <div class="menu-item" onclick="pindahSlide(7)"><img src="https://i.postimg.cc/28ggSJ8f/IMG-20260624-103016.jpg"></div>
+            <div class="menu-item" onclick="pindahSlide(8)"><img src="https://i.postimg.cc/GpvRRRkF/c9aeba526c443c823ac3c8f43d2d64f2.jpg"></div>
+            <div class="menu-item" onclick="pindahSlide(9)"><img src="https://i.postimg.cc/FF3gmCzW/2d887fc7f300efbad532eafdc2f73950.jpg"></div>
+            <div class="menu-item" onclick="pindahSlide(10)"><img src="https://i.postimg.cc/76yxJhxc/New-Project-1-0E8CB56.png"></div>
+        </div>
+        <img src="https://i.postimg.cc/Hs3MsqgL/feab2838efa7d30e139e3428e5d48fe2-ezgif-com-loop-count.gif" class="snoopy-hiasan" style="left: 20px; bottom: 10px;">
+    </div>
+
+    <div class="slide snoopy-bg" id="slide7">
+        <h2 style="margin-top: -20vh;">ini ada beberapa kenangan kitaa, lucu kann</h2>
+        <div class="polaroid-grid">
+            <div class="polaroid p1"><img src="https://i.postimg.cc/vZbc93QB/IMG-20260624-WA0006.jpg"></div>
+            <div class="polaroid p2"><img src="https://i.postimg.cc/0jvq3XXz/IMG-20260624-105441.jpg"></div>
+            <div class="polaroid p3"><img src="https://i.postimg.cc/GmfnrmgW/IMG-20260624-105306.jpg"></div>
+            <div class="polaroid p4"><img src="https://i.postimg.cc/XJ0h7GKb/IMG-20260624-110303.jpg"></div>
+            <div class="polaroid p5"><img src="https://i.postimg.cc/bwXFhtL5/IMG-20260624-182908.jpg"></div>
+        </div>
+        <button class="btn" onclick="pindahSlide(6)">Kembali ke Menu</button>
+        <img src="https://i.postimg.cc/W1kXFpb9/7c209c0a9ee8f6aabda51c1eda5e9056-ezgif-com-loop-count.gif" class="snoopy-hiasan">
+    </div>
+
+    <div class="slide snoopy-bg" id="slide8">
+        <h2 style="margin-top: -15vh;">special music for u 🎵</h2>
+        <div class="vinyl-container">
+            <div class="vinyl"></div>
+            <p style="text-align: left; font-size: clamp(0.7rem, 2vw, 0.9rem); line-height: 1.6; max-width: 300px;">
+                "semua aku dirayakan" <br> semua bentukmu aku rayakan. hadirmu, senangmu, sedihmu, gagal dan berhasilmu, semuanyaaa 
+                <br>
+            </p>
+        </div>
+        <button class="btn" onclick="pindahSlide(6)">Kembali ke Menu</button>
+        <img src="https://i.postimg.cc/66PBCM5v/92cf5e2fe39196097fbfc412fe854099-ezgif-com-loop-count.gif" class="snoopy-hiasan">
+    </div>
+
+    <div class="slide snoopy-bg" id="slide9">
+        <h2 style="margin-top: -20vh">flower for u lovee 💐</h2>
+        <div class="flower-layout">
+            <div class="text-side" style="align-items: flex-end;">
+                <div class="text-box">kamu selalu buat aku happy</div>
+                <div class="text-box">kamu adalah rumah akuu</div>
+                <div class="text-box">aku bahagia deket sama kamu</div>
+            </div>
+            <img src="https://i.postimg.cc/sD6xSGJg/file-000000006790720b92dd4c2c763100f9.png" class="bunga-img">
+            <div class="text-side" style="align-items: flex-start;">
+                <div class="text-box">kamu selalu mengerti aku</div>
+                <div class="text-box">selalu perhatian ke aku</div>
+                <div class="text-box">i love u so much 🤍</div>
+            </div>
+        </div>
+        <button class="btn" onclick="pindahSlide(6)">Kembali ke Menu</button>
+       
+    </div>
+
+    <div class="slide snoopy-bg" id="slide10">
+        <h2 style="margin-top: -15vh;">ucapan spesial aku buat kamu ✍️</h2>
+        <p style="max-width: 85%; font-size: clamp(0.8rem, 2vw, 0.9rem); line-height: 1.6;">
+            selamat ulang tahun sayangku 🤍 <br>
+            terima kasih karena telah menjadi rumah bagiku dan alasan mengapa banyak hariku terasa lebih indah. semoga di usia yang baru ini, segala harapan baik yang kau titipkan dalam doa perlahan menemukan jalannya untuk menjadi nyata. semoga semesta selalu memperlakukanmu dengan lembut, sebagaimana lembutnya hatimu memperlakukan orang-orang di sekitarmu 🤍🫂
+        </p>
+        <button class="btn" onclick="pindahSlide(11)">lanjut ke kejutan terakhir 🎂</button>
+        
+    </div>
+
+    <div class="slide snoopy-bg" id="slide11">
+        <div class="kue-layout" style="margin-top: -10vh;">
+            <h2 style="font-size: clamp(1.8rem, 5vw, 3rem); text-shadow: 2px 2px white;">tiup lilinnyaaa 🎂</h2>
+            <p style="color: #d81159; font-weight: bold;">buat harapan dan tap kue nyaa yaa</p>
+            <img src="https://i.postimg.cc/L43sftg3/New-Project-1-51F563D.png" class="kue-img" onclick="pindahSlide(12)">
+        </div>
+    </div>
+
+    <div class="slide last-bg" id="slide12">
+        <div class="overlay-gelap" style="background: none;">
+            <div class="glowing-heart">️🤍</div>
+            <h1 class="neon-text" style="font-size: clamp(1.5rem, 6vw, 2.5rem);">selamat ulang tahun ke 16 sayanggg</h1>
+        </div>
+    </div>
+
+    <script>
+        // ==================== LOGIKA PINDAH SLIDE & MUSIK ====================
+        let lagu = document.getElementById('laguRahasia');
+        let bgm = document.getElementById('bgmUtama');
+        let bgmSudahNyala = false;
+
+        function pindahSlide(nomor) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('aktif'));
+            document.getElementById('slide' + nomor).classList.add('aktif');
+
+            if (nomor === 8) {
+                // Di slide 8, BGM mati dan lagu spesial nyala
+                bgm.pause(); 
+                lagu.play().catch(e => console.log("Lagu spesial belum bisa diputar"));
+            } else {
+                // Di slide lain, lagu spesial mati dan BGM nyala lagi
+                lagu.pause(); 
+                if (bgmSudahNyala) {
+                    bgm.play().catch(e => console.log("BGM belum bisa diputar"));
+                }
+            }
+        }
+
+        // ==================== LOGIKA GAME 1: PIN ====================
+        let kodePin = "";
+        const pinBenar = "2425"; 
+
+        function ketikPin(angka) {
+            // TRIGGER BGM: Musik langsung main saat dia sentuh tombol angka pertama kali!
+            if (!bgmSudahNyala) {
+                bgm.play().catch(e => console.log("Gagal putar BGM"));
+                bgmSudahNyala = true;
+            }
+
+            if (kodePin.length < 4) {
+                kodePin += angka;
+                document.getElementById('pin-display').innerText = kodePin.padEnd(4, '_').split('').join(' ');
+                
+                if (kodePin.length === 4) {
+                    if (kodePin === pinBenar) {
+                        document.getElementById('pin-display').innerText = "🤍🤍🤍🤍";
+                        setTimeout(() => pindahSlide(2), 800); 
+                    } else {
+                        document.getElementById('pin-error').style.display = "block";
+                    }
+                }
+            }
+        }
+
+        function hapusPin() {
+            kodePin = "";
+            document.getElementById('pin-display').innerText = "_ _ _ _";
+            document.getElementById('pin-error').style.display = "none";
+        }
+
+        // ==================== LOGIKA GAME 2: MEMORY MATCH ====================
+        const simbolKartu = ['🤍', '🤍', '💖', '💖', '🌸', '🌸', '🎀', '🎀', '💌', '💌', '🧸', '🧸'];
+        let kartuTersusun = simbolKartu.sort(() => 0.5 - Math.random());
+        let kartuPertama = null, kartuKedua = null;
+        let poin = 0;
+
+        const papanMemory = document.getElementById('memory-board');
+        kartuTersusun.forEach((simbol, index) => {
+            let kartu = document.createElement('div');
+            kartu.classList.add('memory-card');
+            kartu.dataset.nilai = simbol;
+            kartu.onclick = () => bukaKartu(kartu);
+            papanMemory.appendChild(kartu);
+        });
+
+        function bukaKartu(kartu) {
+            if (kartu.classList.contains('flipped') || kartuKedua) return;
+            kartu.classList.add('flipped');
+            kartu.innerText = kartu.dataset.nilai;
+
+            if (!kartuPertama) {
+                kartuPertama = kartu;
+            } else {
+                kartuKedua = kartu;
+                if (kartuPertama.dataset.nilai === kartuKedua.dataset.nilai) {
+                    poin++;
+                    kartuPertama = null; kartuKedua = null;
+                    if (poin === 6) document.getElementById('btn-next-memory').style.display = "block";
+                } else {
+                    setTimeout(() => {
+                        kartuPertama.classList.remove('flipped'); kartuPertama.innerText = '';
+                        kartuKedua.classList.remove('flipped'); kartuKedua.innerText = '';
+                        kartuPertama = null; kartuKedua = null;
+                    }, 800);
+                }
+            }
+        }
+
+        // ==================== LOGIKA GAME 3: GACHA ====================
+        function putarGacha() {
+            let mesin = document.getElementById('mesin-gacha');
+            let gambar = document.getElementById('gambar-gacha'); 
+            mesin.classList.add('shake'); 
+            
+            setTimeout(() => {
+                mesin.classList.remove('shake');
+                gambar.src = "https://i.postimg.cc/25pxddLM/IMG-20260624-093248.png"; 
+                document.getElementById('gacha-result').style.display = "block";
+                document.getElementById('btn-next-gacha').style.display = "block";
+            }, 1000);
+        }
+
+        // ==================== LOGIKA GAME 4: LABIRIN ====================
+        const petaLabirin = [
+            [0, 1, 0, 0, 0, 1, 0],
+            [0, 1, 0, 1, 0, 1, 0],
+            [0, 0, 0, 1, 0, 0, 0],
+            [1, 1, 1, 1, 0, 1, 1],
+            [0, 0, 0, 0, 0, 1, 0],
+            [0, 1, 1, 1, 0, 1, 0],
+            [0, 0, 0, 0, 0, 0, 2]
+        ];
+        let posisiX = 0, posisiY = 0;
+        const papanLabirin = document.getElementById('maze-board');
+
+        function gambarLabirin() {
+            papanLabirin.innerHTML = '';
+            for (let y = 0; y < petaLabirin.length; y++) {
+                for (let x = 0; x < petaLabirin[y].length; x++) {
+                    let sel = document.createElement('div');
+                    sel.classList.add('maze-cell');
+                    if (petaLabirin[y][x] === 1) sel.classList.add('maze-wall');
+                    if (petaLabirin[y][x] === 2) sel.innerText = '🤍';
+                    if (x === posisiX && y === posisiY) sel.innerText = '🐱'; 
+                    papanLabirin.appendChild(sel);
+                }
+            }
+        }
+        gambarLabirin();
+
+        function gerakPemain(dx, dy) {
+            let baruX = posisiX + dx;
+            let baruY = posisiY + dy;
+            
+            if (baruX >= 0 && baruX < petaLabirin[0].length && 
+                baruY >= 0 && baruY < petaLabirin.length && 
+                petaLabirin[baruY][baruX] !== 1) {
+                
+                posisiX = baruX;
+                posisiY = baruY;
+                gambarLabirin();
+                
+                if (petaLabirin[posisiY][posisiX] === 2) {
+                    // INI JUGA DIPASTIKAN MEMANGGIL 'rotate'
+                    document.getElementById('btn-next-maze').style.display = "block";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
